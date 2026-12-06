@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { icons } from '../ui/icons.ts';
 import { practices } from './practices.ts';
 import { profile } from './profile.ts';
 import { projects } from './projects.ts';
@@ -86,10 +85,9 @@ describe('the projects', () => {
 });
 
 describe('the practices', () => {
-	it('point to projects on the page, with icons that exist', () => {
+	it('point to projects on the page', () => {
 		const slugs = new Set(projects.map((p) => p.slug));
 		for (const practice of practices) {
-			expect(practice.icon in icons).toBe(true);
 			for (const slug of practice.seenIn) expect(slugs.has(slug), slug).toBe(true);
 			expect(practice.title.de).not.toBe('');
 			expect(practice.body.de).not.toBe('');

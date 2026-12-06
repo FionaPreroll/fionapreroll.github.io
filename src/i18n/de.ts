@@ -27,7 +27,7 @@ export const de: Record<MessageKey, string> = {
 	'hero.open': 'Offen für neue Möglichkeiten',
 	'hero.cta.projects': 'Zu den Projekten',
 	'hero.cta.contact': 'Kontakt aufnehmen',
-	'hero.avatar': 'Fionas Avatar, mit einem kleinen Satelliten im Orbit',
+	'hero.avatar': 'Fionas Avatar',
 	'hero.facts': 'Auf einen Blick',
 	'hero.fact.projects': 'Projekte',
 	'hero.fact.code': 'Meist geschrieben in',
@@ -40,8 +40,7 @@ export const de: Record<MessageKey, string> = {
 	'projects.title': 'Projekte',
 	'projects.intro':
 		'Dreizehn aktuelle Projekte aus meinem GitHub, nach Thema. Jedes läuft, ist Open Source und dokumentiert: In den Details gibt es mehr Screenshots, wie es gebaut ist, und Links zu Doku, Releases und Paketen.',
-	'projects.gadget': 'Gadget Nr. {n}',
-	'projects.since': 'seit {date}',
+	'projects.since': 'Seit {date}',
 	'projects.why': 'Warum',
 	'projects.what': 'Was',
 	'projects.stack': 'Stack',
@@ -69,7 +68,7 @@ export const de: Record<MessageKey, string> = {
 	'group.audio.title': 'Musik & Audio',
 	'group.audio.intro': 'Musik machen, spielen, hören, zeigen und in Erinnerung behalten.',
 	'group.everyday.title': 'Alltag',
-	'group.everyday.intro': 'Kleine Werkzeuge, die einfach funktionieren.',
+	'group.everyday.intro': 'Ein Stundenplan für die Woche und Bilder als Pixelart.',
 
 	'link.live': 'Öffnen',
 	'link.apk': 'Android-App (APK)',
@@ -93,7 +92,7 @@ export const de: Record<MessageKey, string> = {
 
 	'practices.title': 'Wie ich baue',
 	'practices.intro':
-		'Dieselben Gewohnheiten ziehen sich durch alle diese Projekte. Jede Kachel nennt, wo sie am besten zu sehen sind.',
+		'Dieselben Gewohnheiten ziehen sich durch alle diese Projekte. Zu jeder steht, wo sie am besten zu sehen ist.',
 	'practices.seenIn': 'Zu sehen in',
 
 	'tech.title': 'Technologien',
@@ -108,12 +107,10 @@ export const de: Record<MessageKey, string> = {
 	'contact.github': 'GitHub-Profil',
 	'contact.print': 'Drucken oder als PDF speichern',
 
-	'footer.built': 'Gebaut mit SvelteKit, Tailwind CSS und Heroicons, auf Deutsch und Englisch.',
 	'footer.source': 'Quellcode dieser Seite',
 	'footer.top': 'Nach oben',
 
 	'dashboard.meta.title': 'Dashboard · Fiona',
-	'dashboard.kicker': 'Kommandozentrale · {n} Repositories',
 	'dashboard.title': 'Dashboard',
 	'dashboard.intro':
 		'Alle Deployments und Repositories auf einen Blick, mit dem Stand von CI und Coverage auf main.',

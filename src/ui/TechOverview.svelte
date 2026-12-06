@@ -28,12 +28,7 @@
 </script>
 
 <section id="tech" class="scroll-mt-20" aria-labelledby="tech-title">
-	<SectionHeading
-		id="tech-title"
-		kicker="03 · {t('nav.tech')}"
-		title={t('tech.title')}
-		intro={t('tech.intro')}
-	/>
+	<SectionHeading id="tech-title" title={t('tech.title')} intro={t('tech.intro')} />
 	<ul class="mt-8 flex flex-wrap gap-2">
 		{#each counts as { name, count } (name)}
 			<li>
@@ -46,7 +41,7 @@
 					onclick={() => onpick(selected === name ? null : name)}
 				>
 					{name}
-					<span class="font-mono text-[0.7em] opacity-70" aria-hidden="true">{count}</span>
+					<span class="text-[0.8em] tabular-nums opacity-70" aria-hidden="true">{count}</span>
 					<span class="sr-only">, {t('tech.count', { n: count })}</span>
 				</button>
 			</li>

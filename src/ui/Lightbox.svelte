@@ -100,7 +100,7 @@
 				>
 					<span class="font-medium text-white">{view.project.name}</span>
 					· {l(view.shot.caption)}
-					<span class="ml-2 font-mono text-xs text-white/75">
+					<span class="ml-2 text-xs text-white/75 tabular-nums">
 						{t('lightbox.count', { i: view.index + 1, n: view.count })}
 					</span>
 				</figcaption>

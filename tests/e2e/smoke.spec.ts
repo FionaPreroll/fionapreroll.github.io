@@ -50,7 +50,7 @@ test('the page has what link previews and search engines read', async ({ request
 
 test('the 404 page leads home in both languages', async ({ page }) => {
 	await page.goto('/404.html');
-	await expect(page.getByRole('heading', { name: 'Lost in orbit' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
 	await page.getByRole('link', { name: 'Zur Startseite' }).click();
 	await expect(page).toHaveURL(/\/de\/$/);
 });

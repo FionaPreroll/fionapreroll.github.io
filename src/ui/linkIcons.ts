@@ -3,7 +3,7 @@ import type { IconName } from './icons.ts';
 
 /** The icon of each kind of link, on the cards and on the dashboard. */
 export const linkIcon: Record<LinkKind, IconName> = {
-	live: 'rocket-launch',
+	live: 'arrow-top-right-on-square',
 	apk: 'arrow-down-tray',
 	releases: 'tag',
 	packages: 'cube',

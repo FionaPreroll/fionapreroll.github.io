@@ -10,8 +10,6 @@
 
 	interface Props {
 		project: Project;
-		/** Its number on the page: Gadget No. 01 and on. */
-		number: number;
 		expanded?: boolean;
 		/** Opens or closes the details. */
 		ontoggle: (open: boolean) => void;
@@ -26,7 +24,6 @@
 
 	let {
 		project,
-		number,
 		expanded = false,
 		ontoggle,
 		flip = false,
@@ -52,7 +49,6 @@
 	const label = (link: ProjectLink) => (link.label ? l(link.label) : t(`link.${link.kind}`));
 
 	const repo = $derived(`https://github.com/FionaPreroll/${project.slug}`);
-	const gadget = $derived(t('projects.gadget', { n: String(number).padStart(2, '0') }));
 	// The card's own buttons: what runs it, else where to get it.
 	const primary = $derived.by(() => {
 		const run = project.links.filter((link) => link.kind === 'live' || link.kind === 'apk');
@@ -70,13 +66,10 @@
 		</div>
 
 		<div class="lg:col-span-5">
-			<p class="flex flex-wrap items-center gap-x-3 gap-y-1 label-mono text-accent">
-				<span>{gadget}</span>
-				<span class="text-muted"
-					>{t('projects.since', { date: formatMonth(i18n.lang, project.started) })}</span
-				>
+			<p class="text-sm text-muted">
+				{t('projects.since', { date: formatMonth(i18n.lang, project.started) })}
 			</p>
-			<h4 id="{project.slug}-title" class="mt-2 text-3xl font-semibold tracking-tight">
+			<h4 id="{project.slug}-title" class="mt-1 text-3xl font-semibold tracking-tight">
 				<a href="#{project.slug}" class="group inline-flex items-baseline gap-2 hover:text-accent">
 					{project.name}
 					<span
@@ -91,11 +84,11 @@
 
 			<dl class="mt-5 space-y-4 text-[0.95rem] leading-relaxed">
 				<div>
-					<dt class="label-mono text-pink">{t('projects.why')}</dt>
+					<dt class="font-semibold">{t('projects.why')}</dt>
 					<dd class="mt-1 text-muted">{l(project.motivation)}</dd>
 				</div>
 				<div>
-					<dt class="label-mono text-sky">{t('projects.what')}</dt>
+					<dt class="font-semibold">{t('projects.what')}</dt>
 					<dd class="mt-1 text-muted">{l(project.summary)}</dd>
 				</div>
 			</dl>
@@ -122,11 +115,11 @@
 					</ul>
 				</div>
 				<div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-muted">
-					<span class="label-mono">{t('projects.platforms')}</span>
+					<span class="font-semibold text-ink">{t('projects.platforms')}</span>
 					<ul class="flex flex-wrap gap-x-4 gap-y-1.5" aria-label={t('projects.platforms')}>
 						{#each project.platforms as platform (platform)}
 							<li class="inline-flex items-center gap-1.5">
-								<Icon name={platformIcon[platform]} class="size-4 text-accent" />
+								<Icon name={platformIcon[platform]} class="size-4" />
 								{t(`platform.${platform}`)}
 							</li>
 						{/each}
@@ -177,40 +170,32 @@
 				class="mt-8 grid gap-10 border-t border-dashed border-line pt-8 lg:grid-cols-12 print:mt-4 print:pt-4"
 			>
 				<section class="lg:col-span-7 print:hidden">
-					<h5 class="mb-3 label-mono text-muted">{t('projects.gallery')}</h5>
+					<h5 class="mb-3 text-sm font-semibold">{t('projects.gallery')}</h5>
 					<Gallery {project} {onopen} />
 				</section>
 				<div class="space-y-7 lg:col-span-5 print:lg:col-span-12">
 					<section>
-						<h5 class="label-mono text-muted">{t('projects.features')}</h5>
-						<ul class="mt-2 space-y-1.5 text-[0.95rem] leading-relaxed">
+						<h5 class="text-sm font-semibold">{t('projects.features')}</h5>
+						<ul
+							class="mt-2 list-disc space-y-1.5 pl-5 text-[0.95rem] leading-relaxed marker:text-muted"
+						>
 							{#each project.features as item (item.en)}
-								<li class="relative pl-5">
-									<span
-										class="absolute top-[0.6em] left-0 size-1.5 rounded-full bg-pink"
-										aria-hidden="true"
-									></span>
-									{l(item)}
-								</li>
+								<li>{l(item)}</li>
 							{/each}
 						</ul>
 					</section>
 					<section>
-						<h5 class="label-mono text-muted">{t('projects.engineering')}</h5>
-						<ul class="mt-2 space-y-1.5 text-[0.95rem] leading-relaxed">
+						<h5 class="text-sm font-semibold">{t('projects.engineering')}</h5>
+						<ul
+							class="mt-2 list-disc space-y-1.5 pl-5 text-[0.95rem] leading-relaxed marker:text-muted"
+						>
 							{#each project.engineering as item (item.en)}
-								<li class="relative pl-5">
-									<span
-										class="absolute top-[0.6em] left-0 size-1.5 rounded-full bg-sky"
-										aria-hidden="true"
-									></span>
-									{l(item)}
-								</li>
+								<li>{l(item)}</li>
 							{/each}
 						</ul>
 					</section>
 					<section class="print-url">
-						<h5 class="label-mono text-muted">{t('projects.links')}</h5>
+						<h5 class="text-sm font-semibold">{t('projects.links')}</h5>
 						<ul class="mt-2 grid gap-x-4 gap-y-1.5 text-sm sm:grid-cols-2 print:grid-cols-1">
 							{#each project.links as link (link.href)}
 								<li>

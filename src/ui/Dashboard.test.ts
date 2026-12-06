@@ -10,15 +10,14 @@ describe('Dashboard', () => {
 	it('lists the fourteen repositories in six groups', () => {
 		render(Dashboard, { lang: 'en' });
 		expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Dashboard');
-		expect(screen.getByText('Mission control · 14 repositories')).toBeInTheDocument();
 		expect(document.querySelectorAll('[data-repo]')).toHaveLength(14);
 		expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent?.trim())).toEqual([
-			'Self-hosted 01',
-			'Games 03',
-			'Networking & peer to peer 03',
-			'Music & audio 04',
-			'Everyday 02',
-			'This site 01'
+			'Self-hosted',
+			'Games',
+			'Networking & peer to peer',
+			'Music & audio',
+			'Everyday',
+			'This site'
 		]);
 	});
 
@@ -94,7 +93,7 @@ describe('Dashboard', () => {
 			lang: 'en',
 			groups: [{ id: 'games', repos: [{ ...laser, coverage: undefined }] }]
 		});
-		expect(screen.getByText('Mission control · 1 repositories')).toBeInTheDocument();
+		expect(document.querySelectorAll('[data-repo]')).toHaveLength(1);
 		expect(row('vibe-laser').getByText('no coverage')).toBeInTheDocument();
 		expect(row('vibe-laser').queryByRole('link', { name: /^Coverage/ })).toBeNull();
 	});
@@ -114,7 +113,9 @@ describe('Dashboard', () => {
 
 	it('speaks German', () => {
 		render(Dashboard, { lang: 'de' });
-		expect(screen.getByText('Kommandozentrale · 14 Repositories')).toBeInTheDocument();
+		expect(
+			screen.getByText(/^Alle Deployments und Repositories auf einen Blick/)
+		).toBeInTheDocument();
 		expect(screen.getByRole('heading', { level: 2, name: /^Diese Seite/ })).toBeInTheDocument();
 		expect(row('vibe-laser').getByRole('link', { name: /^Vibe Laser öffnen/ })).toBeInTheDocument();
 		expect(screen.getByRole('link', { name: 'Zurück zur Startseite' })).toHaveAttribute(

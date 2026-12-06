@@ -25,7 +25,7 @@ afterEach(() => {
 });
 
 describe('Home', () => {
-	it('shows the thirteen projects, numbered, in their five groups', () => {
+	it('shows the thirteen projects in their five groups', () => {
 		render(Home, { lang: 'en' });
 		expect(articles()).toHaveLength(13);
 		expect(groups()).toEqual([
@@ -37,14 +37,15 @@ describe('Home', () => {
 		]);
 		const first = within(articles()[0] as HTMLElement);
 		expect(first.getByRole('heading', { level: 4 })).toHaveTextContent('rueder');
-		expect(first.getByText('Gadget No. 01')).toBeInTheDocument();
-		expect(screen.getByText('Gadget No. 13')).toBeInTheDocument();
+		expect(
+			within(articles()[12] as HTMLElement).getByRole('heading', { level: 4 })
+		).toHaveTextContent('Retroizer');
 	});
 
 	it('speaks German at /de/, and follows when the language changes', async () => {
 		const { rerender } = render(Home, { lang: 'de' });
 		expect(screen.getByRole('heading', { level: 2, name: 'Projekte' })).toBeInTheDocument();
-		expect(screen.getByText('Gadget Nr. 01')).toBeInTheDocument();
+		expect(screen.getByText('Seit Mai 2022')).toBeInTheDocument();
 		expect(document.documentElement.lang).toBe('de');
 		expect(document.title).toBe('Fiona · Engineering-Experimente, mit Sorgfalt ausgeliefert');
 		await rerender({ lang: 'en' });

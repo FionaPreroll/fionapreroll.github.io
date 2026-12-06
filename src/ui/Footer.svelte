@@ -15,7 +15,7 @@
 	<div
 		class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6"
 	>
-		<p>© {year} {profile.name} · {t('footer.built')}</p>
+		<p>© {year} {profile.name}</p>
 		<p class="flex gap-5 print:hidden">
 			<ExternalLink href={profile.source} class="hover:text-accent"
 				>{t('footer.source')}</ExternalLink

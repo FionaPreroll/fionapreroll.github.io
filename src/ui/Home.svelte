@@ -35,7 +35,7 @@
 		)
 	);
 
-	/** Its place on the whole page, whatever the filter: Gadget No. 01 stays No. 01. */
+	/** Its place on the whole page, whatever the filter, so that a card keeps its side. */
 	const numberOf = (slug: string) => projects.findIndex((p) => p.slug === slug) + 1;
 
 	function pickTech(name: string | null) {
@@ -101,7 +101,6 @@
 	{@html jsonLdTag}
 </svelte:head>
 
-<div class="fixed inset-x-0 top-0 z-50 h-0.5 rainbow print:hidden" aria-hidden="true"></div>
 <a
 	href="#projects"
 	class="sr-only z-50 rounded-full bg-accent px-4 py-2 text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
@@ -116,12 +115,7 @@
 
 	<div class="mx-auto max-w-6xl space-y-28 px-4 sm:px-6 print:space-y-10">
 		<section id="projects" class="scroll-mt-20" aria-labelledby="projects-title">
-			<SectionHeading
-				id="projects-title"
-				kicker="01 · {t('nav.projects')}"
-				title={t('projects.title')}
-				intro={t('projects.intro')}
-			/>
+			<SectionHeading id="projects-title" title={t('projects.title')} intro={t('projects.intro')} />
 
 			{#if tech}
 				<p
@@ -144,17 +138,12 @@
 							{t(`group.${group.id}.title`)}
 						</h3>
 						<p class="hidden text-sm text-muted sm:block">{t(`group.${group.id}.intro`)}</p>
-						<span class="ml-auto label-mono text-muted" aria-hidden="true">
-							{String(group.projects.length).padStart(2, '0')}
-						</span>
 					</div>
 					<div class="mt-10 space-y-20 print:space-y-10">
 						{#each group.projects as project (project.slug)}
-							{@const number = numberOf(project.slug)}
 							<ProjectCard
 								{project}
-								{number}
-								flip={number % 2 === 0}
+								flip={numberOf(project.slug) % 2 === 0}
 								{tech}
 								expanded={expanded[project.slug] ?? false}
 								ontoggle={(open) => (expanded[project.slug] = open)}

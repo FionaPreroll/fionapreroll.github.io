@@ -1534,8 +1534,8 @@ export const projects: Project[] = [
 		started: '2026-09',
 		ci: { workflow: 'ci.yml', coverage: true },
 		tagline: {
-			en: 'A weekly timetable in the browser: no account, no backend, no build step.',
-			de: 'Ein Wochenstundenplan im Browser: kein Konto, kein Backend, kein Build-Schritt.'
+			en: 'A weekly timetable in the browser: no account, nothing to install.',
+			de: 'Ein Wochenstundenplan im Browser: kein Konto, nichts zu installieren.'
 		},
 		motivation: {
 			en: 'A timetable for a university week that simply works: open it, fill it in, done. Everything stays in the browser, and the code stays small enough to read in an afternoon.',
@@ -1620,8 +1620,8 @@ export const projects: Project[] = [
 		started: '2024-08',
 		ci: { workflow: 'ci.yml', coverage: false },
 		tagline: {
-			en: 'Turns any picture into retro pixel art in the browser: a palette of 2 to 256 colors found by k-means, then pixels as big as you like.',
-			de: 'Macht im Browser aus jedem Bild Retro-Pixelart: eine Palette aus 2 bis 256 Farben, per k-Means gefunden, dann Pixel so groß, wie man will.'
+			en: 'Turns any picture into retro pixel art in the browser: a palette of 2 to 256 of its own colors, then pixels as big as you like.',
+			de: 'Macht im Browser aus jedem Bild Retro-Pixelart: eine Palette aus 2 bis 256 seiner eigenen Farben, dann Pixel so groß, wie man will.'
 		},
 		motivation: {
 			en: 'Retroizer started in 2024 as a single JavaScript file of mine, and a full HD picture kept it busy for almost a minute while the page froze. I brought it back as version 2, rewritten in TypeScript: about 150 times faster, with the tests it never had, and an interface like a piece of old hardware.',

@@ -7,7 +7,7 @@ Fiona's homepage: a portfolio of recent projects, to link from a profile or a CV
 
 **Live:** [fionapreroll.github.io](https://fionapreroll.github.io), in German at [fionapreroll.github.io/de/](https://fionapreroll.github.io/de/).
 
-![The top of the page: the greeting, the avatar with its satellite, and the facts at a glance](docs/screenshots/home.png)
+![The top of the page: the greeting, the avatar, and the facts at a glance](docs/screenshots/home.png)
 
 ## Screenshots
 
@@ -53,7 +53,7 @@ Playwright needs a Chromium: run `pnpm exec playwright install chromium` once, o
 
 ## Stack
 
-SvelteKit 3 with Svelte 5 (runes) and `adapter-static`, so every page is prerendered to HTML; Tailwind CSS 4, Heroicons and TypeScript; Vite 8, Vitest 5 with Testing Library and happy-dom, Playwright with axe, ESLint and Prettier; sharp for the screenshots. The fonts are self-hosted: [Fraunces](https://github.com/undercasetype/Fraunces) with its SOFT axis for headings and [Roboto](https://github.com/googlefonts/roboto-3-classic) for text, both from [Fontsource](https://fontsource.org/), and [Hack](https://github.com/source-foundry/Hack) for the little labels in capitals.
+SvelteKit 3 with Svelte 5 (runes) and `adapter-static`, so every page is prerendered to HTML; Tailwind CSS 4, Heroicons and TypeScript; Vite 8, Vitest 5 with Testing Library and happy-dom, Playwright with axe, ESLint and Prettier; sharp for the screenshots. The fonts are self-hosted: [Fraunces](https://github.com/undercasetype/Fraunces) with its SOFT axis for headings and [Roboto](https://github.com/googlefonts/roboto-3-classic) for text, both from [Fontsource](https://fontsource.org/), and [Hack](https://github.com/source-foundry/Hack) for code, such as the repository names on the dashboard.
 
 ## Project layout
 
@@ -80,8 +80,7 @@ Everything about the projects lives in `src/content/projects.ts`, in the order o
 
 - **Links** have a kind (`live`, `apk`, `releases`, `packages`, `docker`, `readme`, `docs`, `changelog`, `privacy`) that picks their icon and, without a `label`, their text. The card's own buttons are its `live` and `apk` links, or else the first `releases` or `docker` link, and always the source on GitHub; the details list every link.
 - **Screenshots** are paths in the project's repository. `hero` is either one wide picture, or two or three of a phone held upright, which stand side by side; `focus: 'top'` keeps the top of a tall picture in the frame. `gallery` holds the rest, shown in the details. After changing them, run `pnpm shots`.
-- **The numbers** ("Gadget No. 01") follow the order on the page and stay the same while the projects are filtered.
-- **Practices** (`practices.ts`) are the six tiles of "How I build"; `seenIn` names the projects they link to. **The profile** (`profile.ts`) holds the name, the contact address, the GitHub account and whether the hero says "Open to new opportunities".
+- **Practices** (`practices.ts`) are the six habits of "How I build"; `seenIn` names the projects they link to. **The profile** (`profile.ts`) holds the name, the contact address, the GitHub account and whether the hero says "Open to new opportunities".
 
 `src/content/content.test.ts` checks that the thirteen repositories are there, each text in both languages, every link on https and every screenshot fetched.
 
@@ -101,10 +100,10 @@ Its rows come from `src/content/dashboard.ts`, which builds them from `projects.
 
 ## Design
 
-A lab notebook, quietly: graph paper behind the hero and the contact section, little labels in Hack capitals, the projects numbered as gadgets of the Future Gadget Lab, a satellite circling the avatar, and a 404 page lost in orbit. The accents are violet, pink and sky, as in the hairline along the top.
+Every pixel has a reason: whitespace and type structure the page, and decoration that says nothing goes. Fraunces sets the headings and Roboto the text; Hack is only for code, such as repository names. Violet marks what can be clicked. Labels are plain words, badges show only a state that can change (CI and coverage on the dashboard, "Open to new opportunities"), icons are Heroicons with a meaning, and the copy talks about what a project does for whoever uses it.
 
-- **Colors** are tokens in `src/app.css` (`paper`, `surface`, `ink`, `muted`, `line`, `accent`, `pink`, `sky`, …), which the `dark` class on `<html>` redefines. The theme switch goes through the system's colors, light and dark, and remembers its choice under `theme`; `src/app.html` applies it before the first paint.
-- **Motion** stays small and stops for visitors who ask for less of it (`prefers-reduced-motion`).
+- **Colors** are tokens in `src/app.css` (`paper`, `surface`, `ink`, `muted`, `line`, `accent`, …), which the `dark` class on `<html>` redefines. The theme switch goes through the system's colors, light and dark, and remembers its choice under `theme`; `src/app.html` applies it before the first paint.
+- **Motion** only shows a change of state, such as details folding out or a press, and stops for visitors who ask for less of it (`prefers-reduced-motion`).
 - **Details** are always in the HTML, for search engines and printing, and fold away in a grid row; folded, they are `inert` and hidden.
 - **Printing** (and saving as a PDF) uses light colors, opens every project's details, leaves out buttons, menus and galleries, and writes the address after every link in the details.
 

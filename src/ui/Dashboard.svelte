@@ -27,8 +27,6 @@
 		document.documentElement.lang = lang;
 	});
 
-	const count = $derived(groups.reduce((sum, group) => sum + group.repos.length, 0));
-
 	const title = (id: DashboardGroup['id']) =>
 		id === 'site' ? t('dashboard.group.site') : t(`group.${id}.title`);
 
@@ -39,8 +37,6 @@
 	<title>{t('dashboard.meta.title')}</title>
 	<meta name="robots" content="noindex, nofollow" />
 </svelte:head>
-
-<div class="fixed inset-x-0 top-0 z-50 h-0.5 rainbow" aria-hidden="true"></div>
 
 <header class="sticky top-0 z-40 border-b border-line/70 bg-paper/80 backdrop-blur-md">
 	<div class="mx-auto flex h-14 max-w-5xl items-center gap-2 px-4 sm:px-6">
@@ -58,33 +54,20 @@
 	</div>
 </header>
 
-<main class="relative isolate mx-auto max-w-5xl px-4 pt-10 pb-20 sm:px-6">
-	<div
-		class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-64 graph-paper"
-		aria-hidden="true"
-	></div>
-	<p class="flex items-center gap-3 label-mono text-accent">
-		<span class="h-px w-6 rainbow" aria-hidden="true"></span>
-		{t('dashboard.kicker', { n: count })}
-	</p>
-	<h1 class="mt-2 text-3xl font-semibold tracking-tight">{t('dashboard.title')}</h1>
+<main class="mx-auto max-w-5xl px-4 pt-10 pb-20 sm:px-6">
+	<h1 class="text-3xl font-semibold tracking-tight">{t('dashboard.title')}</h1>
 	<p class="mt-2 text-muted">{t('dashboard.intro')}</p>
 
 	{#each groups as group (group.id)}
 		<section class="mt-10" aria-labelledby="dash-{group.id}">
-			<h2
-				id="dash-{group.id}"
-				class="flex items-baseline border-b border-line pb-2 label-mono font-sans text-muted"
-			>
+			<h2 id="dash-{group.id}" class="border-b border-line pb-2 text-lg font-semibold">
 				{title(group.id)}
-				<span class="ml-auto" aria-hidden="true">{String(group.repos.length).padStart(2, '0')}</span
-				>
 			</h2>
 			<ul class="divide-y divide-line">
 				{#each group.repos as repo (repo.slug)}
 					{@const links: { href: string; icon: IconName; label: string }[] = [
 						...(repo.live
-							? [{ href: repo.live, icon: 'rocket-launch' as const, label: t('dashboard.live', { name: repo.name }) }]
+							? [{ href: repo.live, icon: linkIcon.live, label: t('dashboard.live', { name: repo.name }) }]
 							: []),
 						{ href: repo.repo, icon: 'code-bracket', label: t('dashboard.repo', { name: repo.name }) },
 						{ href: repo.actions, icon: 'play', label: t('dashboard.actions', { name: repo.name }) },
@@ -128,7 +111,7 @@
 										/>
 									</ExternalLink>
 								{:else}
-									<span class="font-mono text-xs text-muted">{t('dashboard.nocoverage')}</span>
+									<span class="text-xs text-muted">{t('dashboard.nocoverage')}</span>
 								{/if}
 							</span>
 						</p>

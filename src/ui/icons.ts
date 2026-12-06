@@ -3,11 +3,9 @@
 import arrowDownOnSquare from 'heroicons/24/outline/arrow-down-on-square.svg?raw';
 import arrowDownTray from 'heroicons/24/outline/arrow-down-tray.svg?raw';
 import arrowLeft from 'heroicons/24/outline/arrow-left.svg?raw';
-import arrowPath from 'heroicons/24/outline/arrow-path.svg?raw';
 import arrowTopRightOnSquare from 'heroicons/24/outline/arrow-top-right-on-square.svg?raw';
 import arrowUp from 'heroicons/24/outline/arrow-up.svg?raw';
 import arrowsRightLeft from 'heroicons/24/outline/arrows-right-left.svg?raw';
-import beaker from 'heroicons/24/outline/beaker.svg?raw';
 import bookOpen from 'heroicons/24/outline/book-open.svg?raw';
 import chevronDown from 'heroicons/24/outline/chevron-down.svg?raw';
 import chevronLeft from 'heroicons/24/outline/chevron-left.svg?raw';
@@ -26,14 +24,11 @@ import funnel from 'heroicons/24/outline/funnel.svg?raw';
 import globeAlt from 'heroicons/24/outline/globe-alt.svg?raw';
 import language from 'heroicons/24/outline/language.svg?raw';
 import link from 'heroicons/24/outline/link.svg?raw';
-import magnifyingGlassPlus from 'heroicons/24/outline/magnifying-glass-plus.svg?raw';
 import moon from 'heroicons/24/outline/moon.svg?raw';
 import play from 'heroicons/24/outline/play.svg?raw';
 import printer from 'heroicons/24/outline/printer.svg?raw';
-import rocketLaunch from 'heroicons/24/outline/rocket-launch.svg?raw';
 import serverStack from 'heroicons/24/outline/server-stack.svg?raw';
 import shieldCheck from 'heroicons/24/outline/shield-check.svg?raw';
-import sparkles from 'heroicons/24/outline/sparkles.svg?raw';
 import squares2x2 from 'heroicons/24/outline/squares-2x2.svg?raw';
 import sun from 'heroicons/24/outline/sun.svg?raw';
 import tag from 'heroicons/24/outline/tag.svg?raw';
@@ -43,11 +38,9 @@ export const icons = {
 	'arrow-down-on-square': arrowDownOnSquare,
 	'arrow-down-tray': arrowDownTray,
 	'arrow-left': arrowLeft,
-	'arrow-path': arrowPath,
 	'arrow-top-right-on-square': arrowTopRightOnSquare,
 	'arrow-up': arrowUp,
 	'arrows-right-left': arrowsRightLeft,
-	beaker: beaker,
 	'book-open': bookOpen,
 	'chevron-down': chevronDown,
 	'chevron-left': chevronLeft,
@@ -66,14 +59,11 @@ export const icons = {
 	'globe-alt': globeAlt,
 	language: language,
 	link: link,
-	'magnifying-glass-plus': magnifyingGlassPlus,
 	moon: moon,
 	play: play,
 	printer: printer,
-	'rocket-launch': rocketLaunch,
 	'server-stack': serverStack,
 	'shield-check': shieldCheck,
-	sparkles: sparkles,
 	'squares-2x2': squares2x2,
 	sun: sun,
 	tag: tag,

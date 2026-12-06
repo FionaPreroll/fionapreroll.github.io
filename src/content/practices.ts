@@ -1,10 +1,8 @@
-import type { IconName } from '../ui/icons.ts';
 import type { Localized } from './types.ts';
 
 /** A habit that runs through the projects, with the projects that show it best. */
 export interface Practice {
 	id: string;
-	icon: IconName;
 	title: Localized;
 	body: Localized;
 	/** Slugs of projects where it shows. */
@@ -14,7 +12,6 @@ export interface Practice {
 export const practices: Practice[] = [
 	{
 		id: 'typed',
-		icon: 'shield-check',
 		title: { en: 'Typed end to end', de: 'Durchgehend typisiert' },
 		body: {
 			en: 'TypeScript in strict mode, Rust where it counts, and schemas at every border where data comes in: saves, level packs, imports and the network.',
@@ -24,7 +21,6 @@ export const practices: Practice[] = [
 	},
 	{
 		id: 'tested',
-		icon: 'beaker',
 		title: { en: 'Tested in real browsers', de: 'In echten Browsern getestet' },
 		body: {
 			en: 'Unit tests with Vitest, Playwright tests that play the actual app, property-based tests, soak tests that hunt memory leaks, and accessibility checks with axe.',
@@ -34,7 +30,6 @@ export const practices: Practice[] = [
 	},
 	{
 		id: 'ci',
-		icon: 'arrow-path',
 		title: { en: 'CI on every push', de: 'CI bei jedem Push' },
 		body: {
 			en: 'GitHub Actions run type checks, lint, tests and coverage on every push. Deploys wait until everything is green, and CI builds the screenshots, Android apps and release binaries.',
@@ -44,7 +39,6 @@ export const practices: Practice[] = [
 	},
 	{
 		id: 'offline',
-		icon: 'device-phone-mobile',
 		title: { en: 'Offline, private, installable', de: 'Offline, privat, installierbar' },
 		body: {
 			en: 'Web apps that keep working without a connection, install like apps and keep data on the device. Capacitor turns them into Android apps that update from their own GitHub releases.',
@@ -54,7 +48,6 @@ export const practices: Practice[] = [
 	},
 	{
 		id: 'bilingual',
-		icon: 'language',
 		title: { en: 'In two languages', de: 'In zwei Sprachen' },
 		body: {
 			en: 'Every text in English and German, with typed catalogs, so that a missing translation fails the type check instead of showing up on screen.',
@@ -64,7 +57,6 @@ export const practices: Practice[] = [
 	},
 	{
 		id: 'documented',
-		icon: 'book-open',
 		title: { en: 'Written down', de: 'Aufgeschrieben' },
 		body: {
 			en: 'READMEs that explain how things work and why, architecture and protocol documents, decision records, and changelogs in the Keep a Changelog format.',

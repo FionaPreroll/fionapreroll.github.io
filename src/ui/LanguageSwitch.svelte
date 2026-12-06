@@ -23,7 +23,7 @@
 	data-sveltekit-noscroll
 	aria-label={translate(lang, 'lang.switch')}
 	title={translate(lang, 'lang.switch')}
-	class="btn-ghost px-3 font-mono text-xs tracking-widest"
+	class="btn-ghost px-3 text-xs font-semibold"
 	onclick={() => rememberLang(other)}
 >
 	<Icon name="language" class="size-4" />

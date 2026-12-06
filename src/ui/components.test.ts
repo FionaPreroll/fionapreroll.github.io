@@ -25,7 +25,7 @@ const bySlug = (slug: string) => projects.find((p) => p.slug === slug) ?? projec
 
 function card(project = bySlug('vibe-wormholesurfing'), extra: Record<string, unknown> = {}) {
 	const handlers = { ontoggle: vi.fn(), onpicktech: vi.fn(), onopen: vi.fn() };
-	renderIn(ProjectCard, { project, number: 3, ...handlers, ...extra });
+	renderIn(ProjectCard, { project, ...handlers, ...extra });
 	return handlers;
 }
 
@@ -63,10 +63,9 @@ describe('ExternalLink', () => {
 });
 
 describe('ProjectCard', () => {
-	it('names its gadget number, start and texts', () => {
+	it('names its start and links what runs it', () => {
 		card();
-		expect(screen.getByText('Gadget No. 03')).toBeInTheDocument();
-		expect(screen.getByText('since Nov 2026')).toBeInTheDocument();
+		expect(screen.getByText('Since Nov 2026')).toBeInTheDocument();
 		expect(screen.getAllByRole('link', { name: /Open it/ })[0]).toHaveAttribute(
 			'href',
 			'https://fionapreroll.github.io/vibe-wormholesurfing/'
@@ -147,9 +146,9 @@ describe('Hero', () => {
 
 describe('SectionHeading', () => {
 	it('leaves out an intro it is not given', () => {
-		const { container } = render(SectionHeading, { id: 'x', kicker: 'K', title: 'T' });
+		const { container } = render(SectionHeading, { id: 'x', title: 'T' });
 		expect(screen.getByRole('heading', { name: 'T' })).toHaveAttribute('id', 'x');
-		expect(container.querySelectorAll('p')).toHaveLength(1);
+		expect(container.querySelectorAll('p')).toHaveLength(0);
 	});
 });
 

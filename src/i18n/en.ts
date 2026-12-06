@@ -26,7 +26,7 @@ export const en = {
 	'hero.open': 'Open to new opportunities',
 	'hero.cta.projects': 'See the projects',
 	'hero.cta.contact': 'Get in touch',
-	'hero.avatar': 'Fiona’s avatar, with a little satellite in orbit',
+	'hero.avatar': 'Fiona’s avatar',
 	'hero.facts': 'At a glance',
 	'hero.fact.projects': 'Projects',
 	'hero.fact.code': 'Mostly written in',
@@ -39,8 +39,7 @@ export const en = {
 	'projects.title': 'Projects',
 	'projects.intro':
 		'Thirteen recent projects from my GitHub, by topic. Each one runs, is open source and documented: open the details for more screenshots, how it is built, and links to its docs, releases and packages.',
-	'projects.gadget': 'Gadget No. {n}',
-	'projects.since': 'since {date}',
+	'projects.since': 'Since {date}',
 	'projects.why': 'Why',
 	'projects.what': 'What',
 	'projects.stack': 'Stack',
@@ -68,7 +67,7 @@ export const en = {
 	'group.audio.title': 'Music & audio',
 	'group.audio.intro': 'Making, playing, hearing, showing and remembering music.',
 	'group.everyday.title': 'Everyday',
-	'group.everyday.intro': 'Small tools that simply work.',
+	'group.everyday.intro': 'A timetable for the week, and pictures turned into pixel art.',
 
 	'link.live': 'Open it',
 	'link.apk': 'Android app (APK)',
@@ -92,7 +91,7 @@ export const en = {
 
 	'practices.title': 'How I build',
 	'practices.intro':
-		'The same habits run through all of these projects. Each tile names where they show best.',
+		'The same habits run through all of these projects. Each one names where it shows best.',
 	'practices.seenIn': 'Seen in',
 
 	'tech.title': 'Technologies',
@@ -107,12 +106,10 @@ export const en = {
 	'contact.github': 'GitHub profile',
 	'contact.print': 'Print or save as PDF',
 
-	'footer.built': 'Built with SvelteKit, Tailwind CSS and Heroicons, in English and German.',
 	'footer.source': 'Source of this page',
 	'footer.top': 'Back to the top',
 
 	'dashboard.meta.title': 'Dashboard · Fiona',
-	'dashboard.kicker': 'Mission control · {n} repositories',
 	'dashboard.title': 'Dashboard',
 	'dashboard.intro':
 		'Every deployment and repository at a glance, with the state of CI and coverage on main.',

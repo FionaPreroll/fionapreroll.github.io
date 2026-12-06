@@ -21,7 +21,7 @@ test('the dashboard keeps its page when the language changes', async ({ page }) 
 	await page.waitForLoadState('networkidle');
 	await page.getByRole('link', { name: 'Auf Deutsch lesen' }).click();
 	await expect(page).toHaveURL(/\/de\/dashboard\/$/);
-	await expect(page.getByText('Kommandozentrale · 14 Repositories')).toBeVisible();
+	await expect(page.getByRole('heading', { level: 2, name: 'Diese Seite' })).toBeVisible();
 	await page.getByRole('link', { name: 'Zurück zur Startseite' }).click();
 	await expect(page).toHaveURL(/\/de\/$/);
 });

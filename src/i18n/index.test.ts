@@ -11,7 +11,7 @@ describe('translate', () => {
 
 	it('fills in the parameters', () => {
 		expect(translate('en', 'lightbox.count', { i: 2, n: 9 })).toBe('2 of 9');
-		expect(translate('de', 'projects.gadget', { n: '07' })).toBe('Gadget Nr. 07');
+		expect(translate('de', 'projects.since', { date: 'Mai 2022' })).toBe('Seit Mai 2022');
 	});
 
 	it('leaves a placeholder without its parameter as it is', () => {

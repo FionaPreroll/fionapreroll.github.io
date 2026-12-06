@@ -9,8 +9,5 @@ export const profile = {
 	/** Shows the "Open to new opportunities" badge in the hero. */
 	openToWork: true,
 	site: 'https://fionapreroll.github.io',
-	source: 'https://github.com/FionaPreroll/fionapreroll.github.io',
-	/** From the GitHub profile, for the hero's footnote. */
-	lab: 'Future Gadget Lab',
-	orbit: 'Low Earth Orbit'
+	source: 'https://github.com/FionaPreroll/fionapreroll.github.io'
 } as const;
