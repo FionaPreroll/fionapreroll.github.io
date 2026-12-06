@@ -22,7 +22,7 @@ describe('the page', () => {
 	it('shows the home page in its language', () => {
 		render(Page, { data: { lang: 'de' } } as never);
 		expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-			'Engineering-Experimente, mit Sorgfalt ausgeliefert.'
+			'Web-Apps, Spiele und Audio-Tools, selbst gebaut und getestet.'
 		);
 	});
 

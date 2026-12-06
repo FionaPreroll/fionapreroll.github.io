@@ -47,7 +47,9 @@ describe('Home', () => {
 		expect(screen.getByRole('heading', { level: 2, name: 'Projekte' })).toBeInTheDocument();
 		expect(screen.getByText('Seit Mai 2022')).toBeInTheDocument();
 		expect(document.documentElement.lang).toBe('de');
-		expect(document.title).toBe('Fiona · Engineering-Experimente, mit Sorgfalt ausgeliefert');
+		expect(document.title).toBe(
+			'Fiona · Web-Apps, Spiele und Audio-Tools, selbst gebaut und getestet'
+		);
 		await rerender({ lang: 'en' });
 		expect(screen.getByRole('heading', { level: 2, name: 'Projects' })).toBeInTheDocument();
 		expect(document.documentElement.lang).toBe('en');

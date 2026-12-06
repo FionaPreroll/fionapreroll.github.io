@@ -5,11 +5,11 @@ test('the English page shows thirteen projects without errors', async ({ page })
 	const errors = watchErrors(page);
 	await page.goto('/en/');
 	await hydrated(page);
-	await expect(page).toHaveTitle(/Engineering experiments, shipped with care/);
+	await expect(page).toHaveTitle(/Web apps, games and audio tools, built and tested/);
 	await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 	await expect(page.getByRole('article')).toHaveCount(13);
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-		'Engineering experiments, shipped with care.'
+		'Web apps, games and audio tools, built and tested.'
 	);
 	expect(errors).toEqual([]);
 });
@@ -27,7 +27,7 @@ test('every screenshot and the avatar load', async ({ page }) => {
 test('the German page is German, prerendered as such', async ({ page, request }) => {
 	const html = await (await request.get('/de/')).text();
 	expect(html).toContain('<html lang="de">');
-	expect(html).toContain('Engineering-Experimente, mit Sorgfalt ausgeliefert.');
+	expect(html).toContain('Web-Apps, Spiele und Audio-Tools, selbst gebaut und getestet.');
 	// The details are in the HTML too, for search engines and printing.
 	expect(html).toContain('Unter der Haube');
 	await page.goto('/de/');

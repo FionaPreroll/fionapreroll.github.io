@@ -2,7 +2,7 @@ import type { MessageKey } from './en.ts';
 
 // Every text of en.ts in German: the type makes a missing or extra key fail the type check.
 export const de: Record<MessageKey, string> = {
-	'meta.title': 'Fiona · Engineering-Experimente, mit Sorgfalt ausgeliefert',
+	'meta.title': 'Fiona · Web-Apps, Spiele und Audio-Tools, selbst gebaut und getestet',
 	'meta.description':
 		'Fionas Portfolio: 3D-Browserspiele, Handys, die ohne Server zusammen spielen, Musik- und Videotools, die im Browser laufen, und Netzwerk-Tools in Rust.',
 
@@ -21,7 +21,7 @@ export const de: Record<MessageKey, string> = {
 	'theme.dark': 'dunkel',
 
 	'hero.hello': 'Hallo, ich bin Fiona (sie/ihr).',
-	'hero.title': 'Engineering-Experimente, mit Sorgfalt ausgeliefert.',
+	'hero.title': 'Web-Apps, Spiele und Audio-Tools, selbst gebaut und getestet.',
 	'hero.intro':
 		'Ich baue Software von Anfang bis Ende: einen selbst gehosteten Feedreader, 3D-Spiele im Browser, Handys, die ohne Server zusammen spielen, Musik- und Videotools, die nie eine Datei hochladen, und Netzwerk-Tools und ein Audio-Plugin in Rust. Jedes Projekt hier hat Tests, CI und Dokumentation, fast jedes auch eine Oberfläche auf Deutsch und Englisch.',
 	'hero.open': 'Offen für neue Möglichkeiten',

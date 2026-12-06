@@ -21,5 +21,6 @@ What changes for visitors of the page, newest first, in the format of [Keep a Ch
 
 - A quieter design: the numbered labels above the headings, the gadget numbers, the graph paper, the gradient line at the top and the satellite circling the avatar are gone. Labels are plain words, the habits under How I build and the contact section stand without boxes, the "Open to new opportunities" dot no longer pulses, and buttons that open a project show an arrow instead of a rocket.
 - The footer no longer lists what the page is built with, and the 404 page simply says that the page was not found.
+- The headline says what the projects are: web apps, games and audio tools, built and tested.
 - Clearer taglines for Vibe-Stundenplan and Retroizer, and a concrete introduction to Everyday.
 - rueder now says that it speaks 16 languages and is thought through for up to 100,000 accounts on one machine, with what was measured for it.

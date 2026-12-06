@@ -1,7 +1,7 @@
 // Every text of the page around the projects, in English. de.ts has the same keys: a key missing
 // there fails the type check. `{name}` is filled in by t() (see index.ts).
 export const en = {
-	'meta.title': 'Fiona · Engineering experiments, shipped with care',
+	'meta.title': 'Fiona · Web apps, games and audio tools, built and tested',
 	'meta.description':
 		'Fiona’s portfolio: 3D browser games, phones that play together without a server, music and video tools that run in the browser, and network tools in Rust.',
 
@@ -20,7 +20,7 @@ export const en = {
 	'theme.dark': 'dark',
 
 	'hero.hello': 'Hi, I’m Fiona (she/her).',
-	'hero.title': 'Engineering experiments, shipped with care.',
+	'hero.title': 'Web apps, games and audio tools, built and tested.',
 	'hero.intro':
 		'I build software end to end: a self-hosted feed reader, 3D games in the browser, phones that play together without a server, music and video tools that never upload a file, and network tools and an audio plugin in Rust. Every project here comes with tests, CI and documentation, and nearly every one with an interface in English and German.',
 	'hero.open': 'Open to new opportunities',
