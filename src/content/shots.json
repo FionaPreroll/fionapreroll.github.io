@@ -173,7 +173,7 @@
 	"rueder/https://fionapreroll.github.io/rueder/screenshots/versions-light.png": {
 		"path": "/shots/rueder/versions-light",
 		"width": 1632,
-		"height": 1196,
+		"height": 1142,
 		"widths": [
 			640,
 			1440
@@ -588,7 +588,7 @@
 	"vibe-puzzles/docs/screenshots/home.png": {
 		"path": "/shots/vibe-puzzles/home",
 		"width": 1280,
-		"height": 837,
+		"height": 1089,
 		"widths": [
 			640,
 			1280
